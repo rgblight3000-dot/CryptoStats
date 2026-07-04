@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoStats - Narzędzia Finansowe</title>
+    <title>CryptoStats - Calculate Your Profits</title>
     <style>
         * {
             margin: 0;
@@ -12,19 +12,19 @@
         }
 
         :root {
-            --bg-primary: #0a0e27;
-            --bg-secondary: #111b3a;
-            --bg-card: #1a2847;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
             --text-primary: #ffffff;
-            --text-secondary: #a0aec0;
-            --accent-primary: #d4af37;
-            --accent-secondary: #f0d14b;
-            --accent-gradient: linear-gradient(135deg, #d4af37 0%, #f0d14b 100%);
-            --positive: #10b981;
-            --negative: #ef4444;
-            --border-color: #2d3a5c;
-            --glow-primary: rgba(212, 175, 55, 0.3);
-            --glow-secondary: rgba(240, 209, 75, 0.3);
+            --text-secondary: #a0a0a0;
+            --accent-primary: #ffd700;
+            --accent-secondary: #ffed4e;
+            --accent-gradient: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            --positive: #ffd700;
+            --negative: #ff4757;
+            --border-color: #2a2a2a;
+            --glow-primary: rgba(255, 215, 0, 0.3);
+            --glow-secondary: rgba(255, 237, 78, 0.3);
         }
 
         body {
@@ -36,8 +36,8 @@
             position: relative;
         }
 
-        /* Animated Background */
-        .animated-bg {
+        /* Animated Bitcoin Background */
+        .bitcoin-bg {
             position: fixed;
             width: 100%;
             height: 100%;
@@ -45,18 +45,85 @@
             left: 0;
             pointer-events: none;
             z-index: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(240, 209, 75, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
-            animation: drift 20s ease-in-out infinite;
         }
 
-        @keyframes drift {
-            0%, 100% { transform: translate(0, 0); }
-            25% { transform: translate(20px, -30px); }
-            50% { transform: translate(-10px, 20px); }
-            75% { transform: translate(30px, 10px); }
+        .bitcoin-logo {
+            position: absolute;
+            font-size: 4rem;
+            opacity: 0.08;
+            animation: float 8s ease-in-out infinite;
+            color: #ffd700;
+        }
+
+        .bitcoin-logo:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+            font-size: 3rem;
+        }
+
+        .bitcoin-logo:nth-child(2) {
+            top: 25%;
+            right: 15%;
+            animation-delay: 1s;
+            font-size: 3.5rem;
+        }
+
+        .bitcoin-logo:nth-child(3) {
+            top: 50%;
+            left: 5%;
+            animation-delay: 2s;
+            font-size: 4rem;
+        }
+
+        .bitcoin-logo:nth-child(4) {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 3s;
+            font-size: 3.5rem;
+        }
+
+        .bitcoin-logo:nth-child(5) {
+            top: 70%;
+            left: 50%;
+            animation-delay: 1.5s;
+            font-size: 3rem;
+        }
+
+        .bitcoin-logo:nth-child(6) {
+            bottom: 10%;
+            left: 20%;
+            animation-delay: 2.5s;
+            font-size: 3.5rem;
+        }
+
+        .bitcoin-logo:nth-child(7) {
+            top: 35%;
+            right: 30%;
+            animation-delay: 0.5s;
+            font-size: 4rem;
+        }
+
+        .bitcoin-logo:nth-child(8) {
+            bottom: 30%;
+            right: 40%;
+            animation-delay: 3.5s;
+            font-size: 3rem;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+            50% {
+                transform: translateY(-50px) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-30px) rotate(-10deg);
+            }
         }
 
         /* Navigation */
@@ -65,7 +132,7 @@
             top: 0;
             left: 0;
             right: 0;
-            background: rgba(10, 14, 39, 0.95);
+            background: rgba(10, 10, 10, 0.95);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-color);
             z-index: 1000;
@@ -81,54 +148,68 @@
         }
 
         .logo {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 700;
-            color: var(--accent-primary);
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            text-shadow: 0 0 20px var(--glow-primary);
+            gap: 0.8rem;
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #000;
+            font-size: 1.3rem;
+            box-shadow: 0 0 20px var(--glow-primary);
+        }
+
+        .logo-black {
+            width: 40px;
+            height: 40px;
+            background: #000;
+            border: 2px solid var(--accent-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+            letter-spacing: 1px;
         }
 
         .nav-links {
             display: flex;
-            gap: 2.5rem;
+            gap: 2rem;
             list-style: none;
         }
 
         .nav-links a {
             color: var(--text-secondary);
             text-decoration: none;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            position: relative;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
         }
 
         .nav-links a:hover {
             color: var(--accent-primary);
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-gradient);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
         .mobile-menu {
             display: none;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
         }
 
@@ -136,7 +217,6 @@
             width: 25px;
             height: 2px;
             background: var(--text-primary);
-            transition: all 0.3s ease;
         }
 
         /* Hero Section */
@@ -158,17 +238,30 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: 1000px;
-            height: 1000px;
+            width: 800px;
+            height: 800px;
             background: radial-gradient(circle, var(--glow-primary) 0%, transparent 70%);
-            opacity: 0.4;
+            opacity: 0.3;
             animation: pulse 4s ease-in-out infinite;
             z-index: 0;
         }
 
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 30%;
+            right: 20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--glow-secondary) 0%, transparent 70%);
+            opacity: 0.2;
+            animation: pulse 5s ease-in-out infinite reverse;
+            z-index: 0;
+        }
+
         @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
-            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.6; }
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.5; }
         }
 
         .hero-content {
@@ -189,49 +282,10 @@
         }
 
         .hero p {
-            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
             color: var(--text-secondary);
             margin-bottom: 2.5rem;
             animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background: var(--accent-gradient);
-            color: var(--bg-primary);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px var(--glow-primary);
-        }
-
-        .btn-secondary {
-            border-color: var(--accent-primary);
-            color: var(--accent-primary);
-            background: transparent;
-        }
-
-        .btn-secondary:hover {
-            background: rgba(212, 175, 55, 0.1);
-            transform: translateY(-3px);
         }
 
         @keyframes fadeInUp {
@@ -255,7 +309,7 @@
         }
 
         .section-title {
-            font-size: 2.8rem;
+            font-size: 2.5rem;
             font-weight: 700;
             text-align: center;
             margin-bottom: 1rem;
@@ -268,83 +322,23 @@
         .section-subtitle {
             text-align: center;
             color: var(--text-secondary);
-            margin-bottom: 3.5rem;
+            margin-bottom: 3rem;
             font-size: 1.1rem;
         }
 
-        /* Bitcoin Tools Section */
-        .bitcoin-tools {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(240, 209, 75, 0.05) 100%);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 3rem;
-            margin: 0 auto 3rem;
-            max-width: 1000px;
-            animation: slideInUp 0.8s ease;
-        }
-
-        .bitcoin-tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .bitcoin-tool-item {
-            text-align: center;
-            padding: 1.5rem;
-            border-radius: 15px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
-        }
-
-        .bitcoin-tool-item:hover {
-            border-color: var(--accent-primary);
-            box-shadow: 0 10px 30px var(--glow-primary);
-            transform: translateY(-5px);
-        }
-
-        .bitcoin-tool-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .bitcoin-tool-item h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            color: var(--accent-primary);
-        }
-
-        .bitcoin-tool-item p {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Search Tools */
+        /* Search Bar */
         .search-container {
-            max-width: 800px;
+            max-width: 600px;
             margin: 0 auto 3rem;
             position: relative;
         }
 
         .search-box {
             width: 100%;
-            padding: 1.2rem 1.5rem;
+            padding: 1rem 1.5rem;
             background: var(--bg-secondary);
             border: 2px solid var(--border-color);
-            border-radius: 15px;
+            border-radius: 12px;
             color: var(--text-primary);
             font-size: 1rem;
             transition: all 0.3s ease;
@@ -353,11 +347,7 @@
         .search-box:focus {
             outline: none;
             border-color: var(--accent-primary);
-            box-shadow: 0 0 30px var(--glow-primary);
-        }
-
-        .search-box::placeholder {
-            color: #666;
+            box-shadow: 0 0 20px var(--glow-primary);
         }
 
         .search-results {
@@ -365,14 +355,14 @@
             top: 100%;
             left: 0;
             right: 0;
-            background: var(--bg-secondary);
+            background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-top: none;
-            border-radius: 0 0 15px 15px;
+            border-radius: 0 0 12px 12px;
             max-height: 300px;
             overflow-y: auto;
             display: none;
-            z-index: 100;
+            z-index: 10;
         }
 
         .search-results.show {
@@ -381,57 +371,47 @@
 
         .search-result-item {
             padding: 1rem 1.5rem;
-            border-bottom: 1px solid var(--border-color);
             cursor: pointer;
+            border-bottom: 1px solid var(--border-color);
             transition: all 0.2s ease;
+            color: var(--text-secondary);
         }
 
         .search-result-item:hover {
-            background: var(--bg-card);
-            padding-left: 2rem;
+            background: var(--bg-secondary);
             color: var(--accent-primary);
+            padding-left: 2rem;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            text-align: justify;
         }
 
         /* Calculators Grid */
         .calculators-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 2rem;
-            margin-top: 3rem;
         }
 
         .calculator-card {
-            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            background: var(--bg-card);
             border-radius: 20px;
-            padding: 2.5rem;
+            padding: 2rem;
             border: 1px solid var(--border-color);
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
-            animation: cardAppear 0.6s ease-out forwards;
-            opacity: 0;
-            cursor: pointer;
-        }
-
-        .calculator-card:nth-child(1) { animation-delay: 0.1s; }
-        .calculator-card:nth-child(2) { animation-delay: 0.2s; }
-        .calculator-card:nth-child(3) { animation-delay: 0.3s; }
-        .calculator-card:nth-child(4) { animation-delay: 0.4s; }
-        .calculator-card:nth-child(5) { animation-delay: 0.5s; }
-        .calculator-card:nth-child(6) { animation-delay: 0.6s; }
-        .calculator-card:nth-child(7) { animation-delay: 0.7s; }
-        .calculator-card:nth-child(8) { animation-delay: 0.8s; }
-        .calculator-card:nth-child(9) { animation-delay: 0.9s; }
-
-        @keyframes cardAppear {
-            from {
-                opacity: 0;
-                transform: translateY(30px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
         }
 
         .calculator-card::before {
@@ -447,261 +427,209 @@
         }
 
         .calculator-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-5px);
             border-color: var(--accent-primary);
-            box-shadow: 0 30px 60px rgba(212, 175, 55, 0.2), 0 0 60px var(--glow-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 60px var(--glow-primary);
         }
 
         .calculator-card:hover::before {
             opacity: 1;
         }
 
-        .calculator-card.active {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%;
-            max-width: 600px;
-            z-index: 2000;
-            max-height: 80vh;
-            overflow-y: auto;
-        }
-
-        .calculator-card.active::after {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: -1;
+        .calculator-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
 
         .calculator-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 15px;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
             background: var(--accent-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 10px 30px var(--glow-primary);
+            font-size: 1.5rem;
         }
 
         .calculator-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-        }
-
-        .calculator-description {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .card-badge {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--accent-primary);
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 1rem;
-            border: 1px solid var(--accent-primary);
-        }
-
-        /* Popular Tools */
-        .popular-tools {
-            margin: 3rem 0;
-        }
-
-        .tools-showcase {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
-            margin-top: 2.5rem;
-        }
-
-        .tool-featured {
-            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 2.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .tool-featured:hover {
-            border-color: var(--accent-primary);
-            transform: translateY(-8px);
-            box-shadow: 0 20px 50px var(--glow-primary);
-        }
-
-        .tool-featured::after {
-            content: '✨';
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            font-size: 8rem;
-            opacity: 0.1;
-        }
-
-        .tool-featured-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .tool-featured h3 {
             font-size: 1.3rem;
-            margin-bottom: 0.8rem;
-            color: var(--accent-primary);
+            font-weight: 600;
         }
 
-        .tool-featured p {
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
             color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
+            font-size: 0.9rem;
         }
 
-        .tool-stats {
-            display: flex;
-            gap: 2rem;
+        .input-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px var(--glow-primary);
+        }
+
+        .input-group input::placeholder {
+            color: #555;
+        }
+
+        .input-group select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px var(--glow-primary);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-gradient);
+            border: none;
+            border-radius: 10px;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .calculate-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px var(--glow-primary);
+        }
+
+        .results {
+            margin-top: 1.5rem;
             padding-top: 1.5rem;
             border-top: 1px solid var(--border-color);
+            display: none;
         }
 
-        .tool-stat {
-            flex: 1;
-            text-align: center;
+        .results.show {
+            display: block;
+            animation: slideDown 0.4s ease;
         }
 
-        .tool-stat-value {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--accent-primary);
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .tool-stat-label {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        /* About Section */
-        .about-section {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(240, 209, 75, 0.05) 100%);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 3rem;
-            margin: 3rem 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-toggle {
-            cursor: pointer;
+        .result-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: var(--accent-primary);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        .about-toggle:hover {
-            opacity: 0.8;
+        .result-item:last-child {
+            border-bottom: none;
         }
 
-        .about-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            margin-top: 0;
-        }
-
-        .about-content.show {
-            max-height: 500px;
-            margin-top: 1.5rem;
-        }
-
-        .about-content p {
+        .result-label {
             color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .result-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .result-value.positive {
+            color: var(--positive);
+        }
+
+        .result-value.negative {
+            color: var(--negative);
         }
 
         /* Footer */
         footer {
             background: var(--bg-secondary);
             border-top: 1px solid var(--border-color);
-            padding: 4rem 2rem;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
             position: relative;
             z-index: 1;
-            margin-top: 5rem;
         }
 
         .footer-content {
             max-width: 1400px;
             margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
         }
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
-        .footer-section h4 {
-            color: var(--accent-primary);
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
+        .footer-links {
+            display: flex;
+            gap: 2rem;
         }
 
-        .footer-section h4:hover {
-            opacity: 0.8;
-        }
-
-        .footer-section ul {
-            list-style: none;
-            display: none;
-        }
-
-        .footer-section ul.show {
-            display: block;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-section a {
+        .footer-links a {
             color: var(--text-secondary);
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: color 0.3s ease;
         }
 
-        .footer-section a:hover {
+        .footer-links a:hover {
             color: var(--accent-primary);
         }
 
-        .footer-bottom {
-            border-top: 1px solid var(--border-color);
-            padding-top: 2rem;
-            text-align: center;
+        .footer-copyright {
             color: var(--text-secondary);
             font-size: 0.9rem;
         }
 
-        /* Mobile Responsive */
+        /* Mobile */
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
@@ -736,25 +664,14 @@
                 grid-template-columns: 1fr;
             }
 
-            .hero-buttons {
+            .footer-content {
                 flex-direction: column;
+                text-align: center;
             }
 
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .bitcoin-tools {
-                padding: 2rem;
-            }
-
-            .tools-showcase {
-                grid-template-columns: 1fr;
-            }
-
-            .calculator-card.active {
-                width: 95%;
-                max-width: none;
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
             }
         }
 
@@ -763,23 +680,14 @@
                 font-size: 2.5rem;
             }
 
-            .logo {
-                font-size: 1.4rem;
-            }
-
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .tool-stats {
-                flex-direction: column;
-                gap: 1rem;
+            .calculator-card {
+                padding: 1.5rem;
             }
         }
 
         /* Scrollbar */
         ::-webkit-scrollbar {
-            width: 10px;
+            width: 8px;
         }
 
         ::-webkit-scrollbar-track {
@@ -788,7 +696,7 @@
 
         ::-webkit-scrollbar-thumb {
             background: var(--border-color);
-            border-radius: 5px;
+            border-radius: 4px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
@@ -797,18 +705,30 @@
     </style>
 </head>
 <body>
-    <!-- Animated Background -->
-    <div class="animated-bg"></div>
+    <!-- Animated Bitcoin Background -->
+    <div class="bitcoin-bg">
+        <div class="bitcoin-logo">₿</div>
+        <div class="bitcoin-logo">₿</div>
+        <div class="bitcoin-logo">₿</div>
+        <div class="bitcoin-logo">₿</div>
+        <div class="bitcoin-logo">₿</div>
+        <div class="bitcoin-logo">₿</div>
+        <div class="bitcoin-logo">₿</div>
+        <div class="bitcoin-logo">₿</div>
+    </div>
 
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <div class="logo">CS</div>
+            <div class="logo">
+                <div class="logo-black">CS</div>
+                <div class="logo-circle">₿</div>
+                <span>CryptoStats</span>
+            </div>
             <ul class="nav-links" id="navLinks">
-                <li><a href="#narzedzia">Narzędzia</a></li>
-                <li><a href="#popularne">Popularne</a></li>
-                <li><a href="#o-nas">O nas</a></li>
-                <li><a href="#kontakt">Kontakt</a></li>
+                <li><a href="#calculators">Calculators</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="mobile-menu" id="mobileMenu">
                 <span></span>
@@ -821,186 +741,385 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h1>CryptoStats 🚀</h1>
-            <p>Profesjonalne narzędzia do analizy finansowej. Obliczaj zyski z akcji, kryptowalut, odsetek składanych i konwersji walut. Wszystko w jednym miejscu.</p>
-            <div class="hero-buttons">
-                <button class="btn btn-primary" onclick="document.getElementById('narzedzia').scrollIntoView({behavior: 'smooth'})">Odkryj Narzędzia</button>
-                <button class="btn btn-secondary" onclick="document.getElementById('popularne').scrollIntoView({behavior: 'smooth'})">Dowiedz się Więcej</button>
-            </div>
+            <h1>CryptoStats</h1>
+            <p>Calculate your profits from stocks, Bitcoin, Ethereum, currencies and compound interest investments. Make informed financial decisions with our professional-grade tools.</p>
         </div>
     </section>
 
-    <!-- Bitcoin Tools Section -->
-    <section class="section" id="bitcoin">
-        <h2 class="section-title">🔧 Bitcoin Tools</h2>
-        <p class="section-subtitle">Zaawansowane narzędzia dedykowane dla inwestorów kryptowalut</p>
+    <!-- Calculators Section -->
+    <section class="section" id="calculators">
+        <h2 class="section-title">Investment Calculators</h2>
+        <p class="section-subtitle">Choose a calculator and analyze your investment potential</p>
         
-        <div class="bitcoin-tools">
-            <h3 style="color: var(--accent-primary); text-align: center; margin-bottom: 2rem;">Narzędzia Blockchain</h3>
-            <div class="bitcoin-tools-grid">
-                <div class="bitcoin-tool-item">
-                    <div class="bitcoin-tool-icon">₿</div>
-                    <h4>BTC Tracker</h4>
-                    <p>Śledź ceny Bitcoin w czasie rzeczywistym</p>
-                </div>
-                <div class="bitcoin-tool-item">
-                    <div class="bitcoin-tool-icon">⛓️</div>
-                    <h4>Blockchain Info</h4>
-                    <p>Analiza transakcji blockchain</p>
-                </div>
-                <div class="bitcoin-tool-item">
-                    <div class="bitcoin-tool-icon">💰</div>
-                    <h4>Mining Calc</h4>
-                    <p>Kalkulator rentowności kopania</p>
-                </div>
-                <div class="bitcoin-tool-item">
-                    <div class="bitcoin-tool-icon">🌐</div>
-                    <h4>Multi-Coin</h4>
-                    <p>Porównaj wiele kryptowalut</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Search Tools -->
-    <section class="section" id="narzedzia">
-        <h2 class="section-title">🔍 Wyszukaj Narzędzie</h2>
-        <p class="section-subtitle">Znajdź idealne narzędzie dla Twoich potrzeb inwestycyjnych</p>
-        
+        <!-- Search Bar -->
         <div class="search-container">
             <input 
                 type="text" 
                 class="search-box" 
                 id="searchBox" 
-                placeholder="Wyszukaj: Bitcoin, akcje, odsetki, waluta..."
+                placeholder="Search calculators... (e.g., Stock, Bitcoin, ROI, Dividend)"
             >
             <div class="search-results" id="searchResults"></div>
         </div>
-    </section>
-
-    <!-- Calculators Section - 9 Tools -->
-    <section class="section">
-        <h2 class="section-title">📊 Kalkulatory Inwestycyjne</h2>
-        <p class="section-subtitle">9 profesjonalnych narzędzi do analizy finansowej</p>
         
         <div class="calculators-grid">
-            <!-- 1. Bitcoin Calculator -->
-            <div class="calculator-card" data-calculator="bitcoin">
-                <span class="card-badge">Krypto</span>
-                <div class="calculator-icon">₿</div>
-                <h3 class="calculator-title">Kalkulator Bitcoin</h3>
-                <p class="calculator-description">Analizuj potencjalny zwrot z inwestycji w Bitcoin. Obsługuje wszystkie stawki.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 2. Currency Converter -->
-            <div class="calculator-card" data-calculator="currency">
-                <span class="card-badge">Waluty</span>
-                <div class="calculator-icon">💱</div>
-                <h3 class="calculator-title">Konwerter Walut</h3>
-                <p class="calculator-description">Konwertuj między popularnymi walutami z aktualnymi kursami wymiany.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 3. Stock Calculator -->
-            <div class="calculator-card" data-calculator="stock">
-                <span class="card-badge">Giełda</span>
-                <div class="calculator-icon">📈</div>
-                <h3 class="calculator-title">Kalkulator Akcji</h3>
-                <p class="calculator-description">Oblicz zysk ze sprzedaży akcji. Dowiedz się ile akcji kupisz i jaki będzie Twój zysk.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 4. Compound Interest -->
-            <div class="calculator-card" data-calculator="compound">
-                <span class="card-badge">Oszczędzanie</span>
-                <div class="calculator-icon">💰</div>
-                <h3 class="calculator-title">Odsetki Składane</h3>
-                <p class="calculator-description">Wizualizuj wzrost pieniędzy dzięki odsetek składanym. Idealne do planowania.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 5. Loan Calculator -->
-            <div class="calculator-card" data-calculator="loan">
-                <span class="card-badge">Kredyty</span>
-                <div class="calculator-icon">🏦</div>
-                <h3 class="calculator-title">Kalkulator Kredytu</h3>
-                <p class="calculator-description">Zaplanuj spłatę kredytu. Widoczne wszystkie odsetki i harmonogram.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 6. Ethereum Calculator -->
-            <div class="calculator-card" data-calculator="ethereum">
-                <span class="card-badge">Krypto</span>
-                <div class="calculator-icon">Ξ</div>
-                <h3 class="calculator-title">Kalkulator Ethereum</h3>
-                <p class="calculator-description">Śledź potencjalny zwrot z inwestycji w Ethereum i inne altcoiny.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 7. Dividend Calculator -->
-            <div class="calculator-card" data-calculator="dividend">
-                <span class="card-badge">Giełda</span>
-                <div class="calculator-icon">💵</div>
-                <h3 class="calculator-title">Kalkulator Dywidend</h3>
-                <p class="calculator-description">Oblicz przychód z dywidend. Idealny dla inwestorów dochodu pasywnego.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 8. ROI Calculator -->
-            <div class="calculator-card" data-calculator="roi">
-                <span class="card-badge">Inwestycje</span>
-                <div class="calculator-icon">📊</div>
-                <h3 class="calculator-title">Kalkulator ROI</h3>
-                <p class="calculator-description">Oblicz zwrot z inwestycji (Return on Investment) dla każdego projektu.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-
-            <!-- 9. Mortgage Calculator -->
-            <div class="calculator-card" data-calculator="mortgage">
-                <span class="card-badge">Nieruchomości</span>
-                <div class="calculator-icon">🏠</div>
-                <h3 class="calculator-title">Kalkulator Hipoteki</h3>
-                <p class="calculator-description">Oblicz raty hipoteczne i całkowity koszt kredytu hipotecznego.</p>
-                <p style="color: var(--accent-primary); font-weight: 600;">→ Otwórz narzędzie</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Popular Tools Section -->
-    <section class="section popular-tools" id="popularne">
-        <h2 class="section-title">⭐ Najpopularniejsze Narzędzia</h2>
-        <p class="section-subtitle">Narzędzia, które pokochali użytkownicy</p>
-        
-        <div class="tools-showcase">
-            <div class="tool-featured">
-                <div class="tool-featured-icon">₿</div>
-                <h3>Bitcoin Calculator</h3>
-                <p>Najpopularniejsze narzędzie do analizy potencjalnych zysków z inwestycji w Bitcoin. Używane przez profesjonalnych traderów i początkujących inwestorów na całym świecie.</p>
-                <div class="tool-stats">
-                    <div class="tool-stat">
-                        <div class="tool-stat-value">850K+</div>
-                        <div class="tool-stat-label">Użyć Dziennie</div>
+            <!-- Stock Profit Calculator -->
+            <div class="calculator-card" data-name="Stock Profit Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">📈</div>
+                    <h3 class="calculator-title">Stock Profit Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Investment Amount ($)</label>
+                    <input type="number" id="stockInvestment" placeholder="10000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Buy Price per Share ($)</label>
+                    <input type="number" id="stockBuyPrice" placeholder="100" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Sell Price per Share ($)</label>
+                    <input type="number" id="stockSellPrice" placeholder="150" min="0" step="0.01">
+                </div>
+                <button class="calculate-btn" onclick="calculateStock()">Calculate Profit</button>
+                <div class="results" id="stockResults">
+                    <div class="result-item">
+                        <span class="result-label">Number of Shares</span>
+                        <span class="result-value" id="stockShares">--</span>
                     </div>
-                    <div class="tool-stat">
-                        <div class="tool-stat-value">4.9★</div>
-                        <div class="tool-stat-label">Rating</div>
+                    <div class="result-item">
+                        <span class="result-label">Profit / Loss</span>
+                        <span class="result-value" id="stockProfit">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Return Percentage</span>
+                        <span class="result-value" id="stockPercent">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Final Portfolio Value</span>
+                        <span class="result-value" id="stockFinal">$0</span>
                     </div>
                 </div>
             </div>
 
-            <div class="tool-featured">
-                <div class="tool-featured-icon">📈</div>
-                <h3>Stock Calculator</h3>
-                <p>Narzędzie do obliczania zysków ze sprzedaży akcji. Idealny dla inwestorów giełdowych oraz analityków finansowych szukających precyzyjnych kalkulacji.</p>
-                <div class="tool-stats">
-                    <div class="tool-stat">
-                        <div class="tool-stat-value">620K+</div>
-                        <div class="tool-stat-label">Użyć Dziennie</div>
+            <!-- Bitcoin Profit Calculator -->
+            <div class="calculator-card" data-name="Bitcoin Profit Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">₿</div>
+                    <h3 class="calculator-title">Bitcoin Profit Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Investment Amount ($)</label>
+                    <input type="number" id="btcInvestment" placeholder="5000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Bitcoin Buy Price ($)</label>
+                    <input type="number" id="btcBuyPrice" placeholder="40000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Bitcoin Sell Price ($)</label>
+                    <input type="number" id="btcSellPrice" placeholder="60000" min="0" step="0.01">
+                </div>
+                <button class="calculate-btn" onclick="calculateBitcoin()">Calculate Profit</button>
+                <div class="results" id="btcResults">
+                    <div class="result-item">
+                        <span class="result-label">Bitcoin Bought</span>
+                        <span class="result-value" id="btcAmount">-- BTC</span>
                     </div>
-                    <div class="tool-stat">
-                        <div class="tool-stat-value">4.8★</div>
-                        <div class="tool-stat-label">Rating</div>
+                    <div class="result-item">
+                        <span class="result-label">Profit / Loss</span>
+                        <span class="result-value" id="btcProfit">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Return Percentage</span>
+                        <span class="result-value" id="btcPercent">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Final Value</span>
+                        <span class="result-value" id="btcFinal">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ethereum Profit Calculator -->
+            <div class="calculator-card" data-name="Ethereum Profit Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">Ξ</div>
+                    <h3 class="calculator-title">Ethereum Profit Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Investment Amount ($)</label>
+                    <input type="number" id="ethInvestment" placeholder="2000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Ethereum Buy Price ($)</label>
+                    <input type="number" id="ethBuyPrice" placeholder="2000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Ethereum Sell Price ($)</label>
+                    <input type="number" id="ethSellPrice" placeholder="3500" min="0" step="0.01">
+                </div>
+                <button class="calculate-btn" onclick="calculateEthereum()">Calculate Profit</button>
+                <div class="results" id="ethResults">
+                    <div class="result-item">
+                        <span class="result-label">Ethereum Bought</span>
+                        <span class="result-value" id="ethAmount">-- ETH</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Profit / Loss</span>
+                        <span class="result-value" id="ethProfit">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Return Percentage</span>
+                        <span class="result-value" id="ethPercent">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Final Value</span>
+                        <span class="result-value" id="ethFinal">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compound Interest Calculator -->
+            <div class="calculator-card" data-name="Compound Interest Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">💰</div>
+                    <h3 class="calculator-title">Compound Interest Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Initial Investment ($)</label>
+                    <input type="number" id="compoundInitial" placeholder="10000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Monthly Contribution ($)</label>
+                    <input type="number" id="compoundMonthly" placeholder="500" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Monthly Return (%)</label>
+                    <input type="number" id="compoundReturn" placeholder="2.5" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Investment Duration (Months)</label>
+                    <input type="number" id="compoundDuration" placeholder="24" min="1" step="1">
+                </div>
+                <button class="calculate-btn" onclick="calculateCompound()">Calculate Growth</button>
+                <div class="results" id="compoundResults">
+                    <div class="result-item">
+                        <span class="result-label">Total Invested</span>
+                        <span class="result-value" id="compoundInvested">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Interest Earned</span>
+                        <span class="result-value positive" id="compoundInterest">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Final Portfolio Value</span>
+                        <span class="result-value" id="compoundFinal">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Profit</span>
+                        <span class="result-value" id="compoundProfit">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Currency Converter Calculator -->
+            <div class="calculator-card" data-name="Currency Converter">
+                <div class="calculator-header">
+                    <div class="calculator-icon">💱</div>
+                    <h3 class="calculator-title">Currency Converter</h3>
+                </div>
+                <div class="input-group">
+                    <label>Amount</label>
+                    <input type="number" id="currencyAmount" placeholder="100" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>From Currency</label>
+                    <select id="currencyFrom">
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="JPY">JPY - Japanese Yen</option>
+                        <option value="PLN">PLN - Polish Zloty</option>
+                        <option value="CHF">CHF - Swiss Franc</option>
+                        <option value="CAD">CAD - Canadian Dollar</option>
+                        <option value="AUD">AUD - Australian Dollar</option>
+                        <option value="CNY">CNY - Chinese Yuan</option>
+                        <option value="INR">INR - Indian Rupee</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>To Currency</label>
+                    <select id="currencyTo">
+                        <option value="USD">USD - US Dollar</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - British Pound</option>
+                        <option value="JPY">JPY - Japanese Yen</option>
+                        <option value="PLN" selected>PLN - Polish Zloty</option>
+                        <option value="CHF">CHF - Swiss Franc</option>
+                        <option value="CAD">CAD - Canadian Dollar</option>
+                        <option value="AUD">AUD - Australian Dollar</option>
+                        <option value="CNY">CNY - Chinese Yuan</option>
+                        <option value="INR">INR - Indian Rupee</option>
+                    </select>
+                </div>
+                <button class="calculate-btn" onclick="calculateCurrency()">Convert Currency</button>
+                <div class="results" id="currencyResults">
+                    <div class="result-item">
+                        <span class="result-label">From</span>
+                        <span class="result-value" id="currencyFromValue">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">To</span>
+                        <span class="result-value" id="currencyToValue">--</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Exchange Rate</span>
+                        <span class="result-value" id="currencyRate">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loan Calculator -->
+            <div class="calculator-card" data-name="Loan Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">🏦</div>
+                    <h3 class="calculator-title">Loan Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Loan Amount ($)</label>
+                    <input type="number" id="loanAmount" placeholder="100000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Annual Interest Rate (%)</label>
+                    <input type="number" id="loanRate" placeholder="5.5" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Loan Term (Years)</label>
+                    <input type="number" id="loanTerm" placeholder="5" min="1" step="1">
+                </div>
+                <button class="calculate-btn" onclick="calculateLoan()">Calculate Payment</button>
+                <div class="results" id="loanResults">
+                    <div class="result-item">
+                        <span class="result-label">Monthly Payment</span>
+                        <span class="result-value" id="loanMonthly">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Interest</span>
+                        <span class="result-value" id="loanInterest">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Amount Paid</span>
+                        <span class="result-value" id="loanTotal">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dividend Calculator -->
+            <div class="calculator-card" data-name="Dividend Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">💵</div>
+                    <h3 class="calculator-title">Dividend Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Number of Shares</label>
+                    <input type="number" id="divShares" placeholder="100" min="0" step="1">
+                </div>
+                <div class="input-group">
+                    <label>Dividend per Share ($)</label>
+                    <input type="number" id="divPerShare" placeholder="2.50" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Dividend Frequency (times/year)</label>
+                    <input type="number" id="divFrequency" placeholder="4" min="1" step="1">
+                </div>
+                <button class="calculate-btn" onclick="calculateDividend()">Calculate Income</button>
+                <div class="results" id="divResults">
+                    <div class="result-item">
+                        <span class="result-label">Annual Dividend Income</span>
+                        <span class="result-value positive" id="divIncome">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Monthly Income</span>
+                        <span class="result-value positive" id="divMonthly">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROI Calculator -->
+            <div class="calculator-card" data-name="ROI Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">📊</div>
+                    <h3 class="calculator-title">ROI Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Initial Investment ($)</label>
+                    <input type="number" id="roiInitial" placeholder="50000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Final Value ($)</label>
+                    <input type="number" id="roiFinal" placeholder="75000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Time Period (Years)</label>
+                    <input type="number" id="roiYears" placeholder="2" min="0.1" step="0.1">
+                </div>
+                <button class="calculate-btn" onclick="calculateROI()">Calculate ROI</button>
+                <div class="results" id="roiResults">
+                    <div class="result-item">
+                        <span class="result-label">Total Return ($)</span>
+                        <span class="result-value" id="roiReturn">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">ROI Percentage</span>
+                        <span class="result-value" id="roiPercent">0%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Annual ROI</span>
+                        <span class="result-value" id="roiAnnual">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mortgage Calculator -->
+            <div class="calculator-card" data-name="Mortgage Calculator">
+                <div class="calculator-header">
+                    <div class="calculator-icon">🏠</div>
+                    <h3 class="calculator-title">Mortgage Calculator</h3>
+                </div>
+                <div class="input-group">
+                    <label>Home Price ($)</label>
+                    <input type="number" id="mortPrice" placeholder="500000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Down Payment ($)</label>
+                    <input type="number" id="mortDown" placeholder="100000" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Annual Interest Rate (%)</label>
+                    <input type="number" id="mortRate" placeholder="3.5" min="0" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label>Loan Term (Years)</label>
+                    <input type="number" id="mortTerm" placeholder="30" min="1" step="1">
+                </div>
+                <button class="calculate-btn" onclick="calculateMortgage()">Calculate Payment</button>
+                <div class="results" id="mortResults">
+                    <div class="result-item">
+                        <span class="result-label">Loan Amount</span>
+                        <span class="result-value" id="mortLoan">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Monthly Payment</span>
+                        <span class="result-value" id="mortMonthly">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Interest</span>
+                        <span class="result-value" id="mortInterest">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Total Amount Paid</span>
+                        <span class="result-value" id="mortTotal">$0</span>
                     </div>
                 </div>
             </div>
@@ -1008,63 +1127,32 @@
     </section>
 
     <!-- About Section -->
-    <section class="section" id="o-nas">
-        <div class="about-section">
-            <div class="about-toggle" onclick="toggleAbout()">
-                <span>📖 O nas</span>
-                <span id="aboutArrow">▼</span>
-            </div>
-            <div class="about-content" id="aboutContent">
-                <p>CryptoStats to kompleksowa platforma finansowa założona w 2020 roku, poświęcona udostępnianiu profesjonalnych narzędzi do analizy inwestycji dla każdego, niezależnie od poziomu zaawansowania.</p>
-                <p>Nasza misja to demokratyzacja finansów i umożliwienie każdemu człowiekowi podejmowania świadomych decyzji inwestycyjnych dzięki dokładnym, łatwym w użyciu kalkulatorom i analizatorom.</p>
-                <p>Wierzymy, że wiedza finansowa powinna być dostępna dla wszystkich, dlatego wszystkie nasze narzędzia są bezpłatne i nie wymagają rejestracji. Dołącz do ponad 2.5 miliona użytkowników na całym świecie!</p>
-            </div>
+    <section class="section" id="about">
+        <h2 class="section-title">About CryptoStats</h2>
+        <div class="about-content">
+            <p class="about-text">
+                Welcome to <strong>CryptoStats</strong>, your ultimate financial planning companion. We are dedicated to empowering investors and financial enthusiasts with cutting-edge tools to calculate, analyze, and optimize their investment strategies. Whether you're a seasoned trader or just beginning your investment journey, CryptoStats provides professional-grade calculators designed for accuracy and ease of use.
+            </p>
+            <p class="about-text">
+                Our mission is to democratize financial planning by making sophisticated investment calculations accessible to everyone. We believe that informed decisions lead to better financial outcomes. That's why we've created a comprehensive suite of calculators that handle complex mathematical computations instantly, allowing you to focus on what matters most – your financial future.
+            </p>
+            <p class="about-text">
+                All calculations are performed locally in your browser, ensuring complete privacy and security. Get instant results without waiting times or server dependencies. Manage your investments anytime, anywhere with our responsive design that works seamlessly on desktop, tablet, or mobile devices.
+            </p>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <div class="footer-grid">
-                <div class="footer-section">
-                    <h4 onclick="toggleFooterSection(event)">O CryptoStats</h4>
-                    <ul>
-                        <li><a href="#">O nas</a></li>
-                        <li><a href="#">Zespół</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Kariera</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4 onclick="toggleFooterSection(event)">Narzędzia</h4>
-                    <ul>
-                        <li><a href="#">Kalkulatory</a></li>
-                        <li><a href="#">Analizatory</a></li>
-                        <li><a href="#">Trackery</a></li>
-                        <li><a href="#">Planery</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4 onclick="toggleFooterSection(event)">Społeczność</h4>
-                    <ul>
-                        <li><a href="#">Forum</a></li>
-                        <li><a href="#">Discord</a></li>
-                        <li><a href="#">Twitter</a></li>
-                        <li><a href="#">YouTube</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4 onclick="toggleFooterSection(event)">Wsparcie</h4>
-                    <ul>
-                        <li><a href="#">Pomoc</a></li>
-                        <li><a href="#">FAQ</a></li>
-                        <li><a href="#">Kontakt</a></li>
-                        <li><a href="#">Status</a></li>
-                    </ul>
-                </div>
+            <div class="footer-logo">CryptoStats</div>
+            <div class="footer-links">
+                <a href="#calculators">Calculators</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
             </div>
-            <div class="footer-bottom">
-                <p>© 2024 CryptoStats. Wszystkie prawa zastrzeżone. | Prywatność | Warunki Użytkowania | Bezpieczeństwo</p>
+            <div class="footer-copyright">
+                © 2026 CryptoStats. All rights reserved.
             </div>
         </div>
     </footer>
@@ -1084,17 +1172,17 @@
             });
         });
 
-        // Search Functionality
-        const tools = [
-            { name: 'Kalkulator Bitcoin', icon: '₿', category: 'Krypto', id: 'bitcoin' },
-            { name: 'Konwerter Walut', icon: '💱', category: 'Waluty', id: 'currency' },
-            { name: 'Kalkulator Akcji', icon: '📈', category: 'Giełda', id: 'stock' },
-            { name: 'Odsetki Składane', icon: '💰', category: 'Oszczędzanie', id: 'compound' },
-            { name: 'Kalkulator Kredytu', icon: '🏦', category: 'Kredyty', id: 'loan' },
-            { name: 'Kalkulator Ethereum', icon: 'Ξ', category: 'Krypto', id: 'ethereum' },
-            { name: 'Kalkulator Dywidend', icon: '💵', category: 'Giełda', id: 'dividend' },
-            { name: 'Kalkulator ROI', icon: '📊', category: 'Inwestycje', id: 'roi' },
-            { name: 'Kalkulator Hipoteki', icon: '🏠', category: 'Nieruchomości', id: 'mortgage' },
+        // Calculator Search
+        const calculators = [
+            'Stock Profit Calculator',
+            'Bitcoin Profit Calculator',
+            'Ethereum Profit Calculator',
+            'Compound Interest Calculator',
+            'Currency Converter',
+            'Loan Calculator',
+            'Dividend Calculator',
+            'ROI Calculator',
+            'Mortgage Calculator'
         ];
 
         const searchBox = document.getElementById('searchBox');
@@ -1108,87 +1196,306 @@
                 return;
             }
 
-            const filtered = tools.filter(tool => 
-                tool.name.toLowerCase().includes(query) || 
-                tool.category.toLowerCase().includes(query)
+            const filtered = calculators.filter(calc => 
+                calc.toLowerCase().includes(query)
             );
 
             if (filtered.length === 0) {
-                searchResults.innerHTML = '<div class="search-result-item">Brak wyników</div>';
+                searchResults.innerHTML = '<div class="search-result-item">No calculators found</div>';
                 searchResults.classList.add('show');
                 return;
             }
 
-            searchResults.innerHTML = filtered.map(tool => `
-                <div class="search-result-item" onclick="openCalculator('${tool.id}')">
-                    <strong>${tool.icon} ${tool.name}</strong>
-                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">
-                        Kategoria: ${tool.category}
-                    </div>
-                </div>
+            searchResults.innerHTML = filtered.map(calc => `
+                <div class="search-result-item" onclick="scrollToCalculator('${calc}')">${calc}</div>
             `).join('');
 
             searchResults.classList.add('show');
         });
 
         document.addEventListener('click', (e) => {
-            if (e.target !== searchBox) {
+            if (e.target !== searchBox && !searchResults.contains(e.target)) {
                 searchResults.classList.remove('show');
             }
         });
 
-        // Calculator Card Click
-        document.querySelectorAll('.calculator-card').forEach(card => {
-            card.addEventListener('click', () => {
-                const id = card.getAttribute('data-calculator');
-                openCalculator(id);
-            });
-        });
-
-        function openCalculator(id) {
-            const card = document.querySelector(`[data-calculator="${id}"]`);
+        function scrollToCalculator(name) {
+            const card = document.querySelector(`[data-name="${name}"]`);
             if (card) {
-                card.classList.add('active');
-                document.body.style.overflow = 'hidden';
-                
-                // Close on overlay click or ESC
-                document.addEventListener('keydown', closeCalculatorOnEsc);
-                card.addEventListener('click', (e) => {
-                    if (e.target === card) closeCalculator(id);
-                });
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                card.style.borderColor = '#ffd700';
+                setTimeout(() => {
+                    card.style.borderColor = '#2a2a2a';
+                }, 2000);
             }
+            searchResults.classList.remove('show');
+            searchBox.value = '';
         }
 
-        function closeCalculator(id) {
-            const card = document.querySelector(`[data-calculator="${id}"]`);
-            if (card) {
-                card.classList.remove('active');
-                document.body.style.overflow = 'auto';
+        // Format currency
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(value);
+        }
+
+        function formatPercent(value) {
+            const sign = value >= 0 ? '+' : '';
+            return `${sign}${value.toFixed(2)}%`;
+        }
+
+        // Stock Profit Calculator
+        function calculateStock() {
+            const investment = parseFloat(document.getElementById('stockInvestment').value) || 0;
+            const buyPrice = parseFloat(document.getElementById('stockBuyPrice').value) || 0;
+            const sellPrice = parseFloat(document.getElementById('stockSellPrice').value) || 0;
+
+            if (investment <= 0 || buyPrice <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
             }
+
+            const shares = investment / buyPrice;
+            const finalValue = shares * sellPrice;
+            const profit = finalValue - investment;
+            const percentReturn = ((sellPrice - buyPrice) / buyPrice) * 100;
+
+            document.getElementById('stockShares').textContent = shares.toFixed(2);
+            
+            const profitEl = document.getElementById('stockProfit');
+            profitEl.textContent = formatCurrency(profit);
+            profitEl.className = `result-value ${profit >= 0 ? 'positive' : 'negative'}`;
+            
+            const percentEl = document.getElementById('stockPercent');
+            percentEl.textContent = formatPercent(percentReturn);
+            percentEl.className = `result-value ${percentReturn >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('stockFinal').textContent = formatCurrency(finalValue);
+            document.getElementById('stockResults').classList.add('show');
         }
 
-        function closeCalculatorOnEsc(e) {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.calculator-card.active').forEach(card => {
-                    card.classList.remove('active');
-                    document.body.style.overflow = 'auto';
-                });
+        // Bitcoin Profit Calculator
+        function calculateBitcoin() {
+            const investment = parseFloat(document.getElementById('btcInvestment').value) || 0;
+            const buyPrice = parseFloat(document.getElementById('btcBuyPrice').value) || 0;
+            const sellPrice = parseFloat(document.getElementById('btcSellPrice').value) || 0;
+
+            if (investment <= 0 || buyPrice <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
             }
+
+            const btcAmount = investment / buyPrice;
+            const finalValue = btcAmount * sellPrice;
+            const profit = finalValue - investment;
+            const percentReturn = ((sellPrice - buyPrice) / buyPrice) * 100;
+
+            document.getElementById('btcAmount').textContent = btcAmount.toFixed(8) + ' BTC';
+            
+            const profitEl = document.getElementById('btcProfit');
+            profitEl.textContent = formatCurrency(profit);
+            profitEl.className = `result-value ${profit >= 0 ? 'positive' : 'negative'}`;
+            
+            const percentEl = document.getElementById('btcPercent');
+            percentEl.textContent = formatPercent(percentReturn);
+            percentEl.className = `result-value ${percentReturn >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('btcFinal').textContent = formatCurrency(finalValue);
+            document.getElementById('btcResults').classList.add('show');
         }
 
-        // About Section Toggle
-        function toggleAbout() {
-            const content = document.getElementById('aboutContent');
-            const arrow = document.getElementById('aboutArrow');
-            content.classList.toggle('show');
-            arrow.textContent = content.classList.contains('show') ? '▲' : '▼';
+        // Ethereum Profit Calculator
+        function calculateEthereum() {
+            const investment = parseFloat(document.getElementById('ethInvestment').value) || 0;
+            const buyPrice = parseFloat(document.getElementById('ethBuyPrice').value) || 0;
+            const sellPrice = parseFloat(document.getElementById('ethSellPrice').value) || 0;
+
+            if (investment <= 0 || buyPrice <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            const ethAmount = investment / buyPrice;
+            const finalValue = ethAmount * sellPrice;
+            const profit = finalValue - investment;
+            const percentReturn = ((sellPrice - buyPrice) / buyPrice) * 100;
+
+            document.getElementById('ethAmount').textContent = ethAmount.toFixed(8) + ' ETH';
+            
+            const profitEl = document.getElementById('ethProfit');
+            profitEl.textContent = formatCurrency(profit);
+            profitEl.className = `result-value ${profit >= 0 ? 'positive' : 'negative'}`;
+            
+            const percentEl = document.getElementById('ethPercent');
+            percentEl.textContent = formatPercent(percentReturn);
+            percentEl.className = `result-value ${percentReturn >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('ethFinal').textContent = formatCurrency(finalValue);
+            document.getElementById('ethResults').classList.add('show');
         }
 
-        // Footer Section Toggle
-        function toggleFooterSection(event) {
-            const section = event.target.closest('.footer-section');
-            const ul = section.querySelector('ul');
-            ul.classList.toggle('show');
+        // Compound Interest Calculator
+        function calculateCompound() {
+            const initial = parseFloat(document.getElementById('compoundInitial').value) || 0;
+            const monthly = parseFloat(document.getElementById('compoundMonthly').value) || 0;
+            const returnRate = parseFloat(document.getElementById('compoundReturn').value) / 100 || 0;
+            const duration = parseInt(document.getElementById('compoundDuration').value) || 0;
+
+            if (duration <= 0 || (initial <= 0 && monthly <= 0)) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            let balance = initial;
+            const totalContributions = initial + (monthly * duration);
+
+            for (let i = 0; i < duration; i++) {
+                balance = balance * (1 + returnRate) + monthly;
+            }
+
+            const totalInterest = balance - totalContributions;
+            const totalProfit = totalInterest;
+
+            document.getElementById('compoundInvested').textContent = formatCurrency(totalContributions);
+            
+            const interestEl = document.getElementById('compoundInterest');
+            interestEl.textContent = formatCurrency(totalInterest);
+            interestEl.className = `result-value ${totalInterest >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('compoundFinal').textContent = formatCurrency(balance);
+            
+            const profitEl = document.getElementById('compoundProfit');
+            profitEl.textContent = formatCurrency(totalProfit);
+            profitEl.className = `result-value ${totalProfit >= 0 ? 'positive' : 'negative'}`;
+            
+            document.getElementById('compoundResults').classList.add('show');
+        }
+
+        // Currency Converter
+        const exchangeRates = {
+            'USD': 1,
+            'EUR': 0.92,
+            'GBP': 0.79,
+            'JPY': 149.50,
+            'PLN': 4.02,
+            'CHF': 0.88,
+            'CAD': 1.36,
+            'AUD': 1.53,
+            'CNY': 7.24,
+            'INR': 83.12
+        };
+
+        function calculateCurrency() {
+            const amount = parseFloat(document.getElementById('currencyAmount').value) || 0;
+            const fromCurrency = document.getElementById('currencyFrom').value;
+            const toCurrency = document.getElementById('currencyTo').value;
+
+            if (amount <= 0) {
+                alert('Please enter a valid positive amount');
+                return;
+            }
+
+            const amountInUSD = amount / exchangeRates[fromCurrency];
+            const convertedAmount = amountInUSD * exchangeRates[toCurrency];
+            const rate = exchangeRates[toCurrency] / exchangeRates[fromCurrency];
+
+            document.getElementById('currencyFromValue').textContent = amount.toFixed(2) + ' ' + fromCurrency;
+            document.getElementById('currencyToValue').textContent = convertedAmount.toFixed(2) + ' ' + toCurrency;
+            document.getElementById('currencyRate').textContent = (1/rate).toFixed(4) + ' ' + fromCurrency + ' = 1 ' + toCurrency;
+
+            document.getElementById('currencyResults').classList.add('show');
+        }
+
+        // Loan Calculator
+        function calculateLoan() {
+            const amount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('loanRate').value) / 100 / 12 || 0;
+            const term = parseInt(document.getElementById('loanTerm').value) * 12 || 0;
+
+            if (amount <= 0 || term <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            const monthly = amount * (rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+            const totalPaid = monthly * term;
+            const totalInterest = totalPaid - amount;
+
+            document.getElementById('loanMonthly').textContent = formatCurrency(monthly);
+            document.getElementById('loanInterest').textContent = formatCurrency(totalInterest);
+            document.getElementById('loanTotal').textContent = formatCurrency(totalPaid);
+
+            document.getElementById('loanResults').classList.add('show');
+        }
+
+        // Dividend Calculator
+        function calculateDividend() {
+            const shares = parseInt(document.getElementById('divShares').value) || 0;
+            const perShare = parseFloat(document.getElementById('divPerShare').value) || 0;
+            const frequency = parseInt(document.getElementById('divFrequency').value) || 0;
+
+            if (shares <= 0 || perShare <= 0 || frequency <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            const annual = shares * perShare * frequency;
+            const monthly = annual / 12;
+
+            document.getElementById('divIncome').textContent = formatCurrency(annual);
+            document.getElementById('divMonthly').textContent = formatCurrency(monthly);
+
+            document.getElementById('divResults').classList.add('show');
+        }
+
+        // ROI Calculator
+        function calculateROI() {
+            const initial = parseFloat(document.getElementById('roiInitial').value) || 0;
+            const final = parseFloat(document.getElementById('roiFinal').value) || 0;
+            const years = parseFloat(document.getElementById('roiYears').value) || 0;
+
+            if (initial <= 0 || years <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            const totalReturn = final - initial;
+            const roiPercent = (totalReturn / initial) * 100;
+            const annualROI = (Math.pow(final / initial, 1 / years) - 1) * 100;
+
+            document.getElementById('roiReturn').textContent = formatCurrency(totalReturn);
+            document.getElementById('roiPercent').textContent = formatPercent(roiPercent);
+            document.getElementById('roiAnnual').textContent = formatPercent(annualROI);
+
+            document.getElementById('roiResults').classList.add('show');
+        }
+
+        // Mortgage Calculator
+        function calculateMortgage() {
+            const price = parseFloat(document.getElementById('mortPrice').value) || 0;
+            const down = parseFloat(document.getElementById('mortDown').value) || 0;
+            const rate = parseFloat(document.getElementById('mortRate').value) / 100 / 12 || 0;
+            const term = parseInt(document.getElementById('mortTerm').value) * 12 || 0;
+
+            if (price <= 0 || down < 0 || term <= 0) {
+                alert('Please enter valid positive numbers');
+                return;
+            }
+
+            const loan = price - down;
+            const monthly = loan * (rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+            const totalPaid = monthly * term;
+            const totalInterest = totalPaid - loan;
+
+            document.getElementById('mortLoan').textContent = formatCurrency(loan);
+            document.getElementById('mortMonthly').textContent = formatCurrency(monthly);
+            document.getElementById('mortInterest').textContent = formatCurrency(totalInterest);
+            document.getElementById('mortTotal').textContent = formatCurrency(totalPaid);
+
+            document.getElementById('mortResults').classList.add('show');
         }
 
         // Smooth scroll
